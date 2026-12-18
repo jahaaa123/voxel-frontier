@@ -4,7 +4,7 @@ Open-world 2 cm voxel wilderness prototype.
 
 ## Import the source project
 
-The complete source archive is attached in the ChatGPT conversation as **voxel-frontier-source.zip**. Download that archive, then upload it into the root of this repository from the Codespaces Explorer.
+Download **voxel-frontier-source.zip** from the ChatGPT conversation and upload it into the root of this repository using the Codespaces Explorer.
 
 In the Codespaces terminal, run:
 
@@ -18,6 +18,14 @@ npm start
 ```
 
 Open the forwarded port **4173** to play.
+
+After verifying the game, publish the imported source:
+
+```bash
+git add -A
+git commit -m "Add Voxel Frontier prototype"
+git push
+```
 
 ## Controls
 
