@@ -1,14 +1,44 @@
 # Voxel Frontier
 
-This repository's initial source payload is stored in numbered Base64 fragments. Restore it in this Codespace by running:
+Open-world 2 cm voxel wilderness prototype.
+
+## Import the source project
+
+The complete source archive is attached in the ChatGPT conversation as **voxel-frontier-source.zip**. Download that archive, then upload it into the root of this repository from the Codespaces Explorer.
+
+In the Codespaces terminal, run:
 
 ```bash
-cat voxel-frontier.payload.* | base64 -d | tar -xz --strip-components=1
+unzip -o voxel-frontier-source.zip
+cp -a voxel-frontier/. .
+rm -rf voxel-frontier voxel-frontier-source.zip
 npm test
 python -m unittest discover -s tests -v
 npm start
 ```
 
-The dev server listens on port 4173. Forward/open that port in Codespaces.
+Open the forwarded port **4173** to play.
 
-The restored project includes the WebGL 2 voxel prototype, 2 cm voxel world, chunk and world workers, destructible block editing, pooled falling debris, compact settled piles, persistence, a filled-mesh-to-VXL converter, automated tests, and Codespaces/CI configuration.
+## Controls
+
+- WASD: move
+- Mouse: look
+- Space: jump
+- Left click: break blocks
+- Right click: place blocks
+- E: collect debris
+
+## Included systems
+
+The source project includes a WebGL 2 renderer, procedural terrain, 2 cm voxel cells, 32-cell chunks, worker-based chunk generation and meshing, destructible voxel edits, pooled falling debris, compact settled debris piles with preserved counts, local persistence, and a watertight mesh-to-filled-voxel converter.
+
+## Tests
+
+```bash
+npm test
+python -m unittest discover -s tests -v
+```
+
+## Meshy props
+
+Meshy task metadata is stored at `assets/generated/meshy-assets.json`. The pine, cottage and stone bridge generation/resizing tasks succeeded, but the connected Meshy download action denied GLB exports under the current plan. Their GLB and VXL files are therefore not included yet.
