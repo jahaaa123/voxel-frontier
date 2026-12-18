@@ -1,52 +1,52 @@
 # Voxel Frontier
 
-Open-world 2 cm voxel wilderness prototype.
+Open-world voxel wilderness prototype built around a **2 cm voxel grid**.
 
-## Import the source project
+## One-command Codespaces setup
 
-Download **voxel-frontier-source.zip** from the ChatGPT conversation and upload it into the root of this repository using the Codespaces Explorer.
-
-In the Codespaces terminal, run:
+After pulling this commit, run:
 
 ```bash
-unzip -o voxel-frontier-source.zip
-cp -a voxel-frontier/. .
-rm -rf voxel-frontier voxel-frontier-source.zip
+bash ./bootstrap-voxel-frontier.sh
+```
+
+The script expands the verified source bundle into the repository root, preserving this Codespaces README.
+
+## Run the game
+
+```bash
 npm test
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 npm start
 ```
 
-Open the forwarded port **4173** to play.
-
-After verifying the game, publish the imported source:
-
-```bash
-git add -A
-git commit -m "Add Voxel Frontier prototype"
-git push
-```
+Open the forwarded port **4173** in the Codespaces Ports panel.
 
 ## Controls
 
-- WASD: move
-- Mouse: look
-- Space: jump
-- Left click: break blocks
-- Right click: place blocks
-- E: collect debris
+- **WASD:** move
+- **Mouse:** look
+- **Space:** jump
+- **Left click:** break blocks
+- **Right click:** place blocks
+- **E:** collect debris
 
 ## Included systems
 
-The source project includes a WebGL 2 renderer, procedural terrain, 2 cm voxel cells, 32-cell chunks, worker-based chunk generation and meshing, destructible voxel edits, pooled falling debris, compact settled debris piles with preserved counts, local persistence, and a watertight mesh-to-filled-voxel converter.
-
-## Tests
-
-```bash
-npm test
-python -m unittest discover -s tests -v
-```
+- WebGL 2 renderer and procedural wilderness terrain.
+- 2 cm voxel cells with 32-cell chunks.
+- Worker-based chunk generation and meshing.
+- Destructible voxel edits and neighbouring chunk rebuilds.
+- Pooled falling debris and compact settled debris piles with preserved item counts.
+- Local world persistence.
+- Watertight mesh-to-filled-voxel converter and VXL importer.
+- Automated JavaScript and Python tests.
+- GitHub Actions CI and Codespaces Dev Container configuration.
 
 ## Meshy props
 
-Meshy task metadata is stored at `assets/generated/meshy-assets.json`. The pine, cottage and stone bridge generation/resizing tasks succeeded, but the connected Meshy download action denied GLB exports under the current plan. Their GLB and VXL files are therefore not included yet.
+The generated alpine pine, old-world cottage and stone arch bridge task metadata is in `assets/generated/meshy-assets.json`. Meshy generation and resize tasks succeeded, but GLB exports were blocked by the connected account's current plan, so those binary exports are not yet included.
+
+## Source bundle
+
+The verified source archive is retained under `.bootstrap/voxel-frontier-source.zip`. The bootstrap script can be re-run if the extracted source tree is removed.
