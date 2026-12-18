@@ -2,25 +2,32 @@
 
 Open-world voxel wilderness prototype built around a **2 cm voxel grid**.
 
-## One-command Codespaces setup
+## Pull and set up the project
 
-After pulling this commit, run:
+After pulling the latest commit, run:
 
 ```bash
 bash ./bootstrap-voxel-frontier.sh
 ```
 
-The script expands the verified source bundle into the repository root, preserving this Codespaces README.
+The bootstrap script restores the source files, creates an isolated Python environment, installs the mesh-conversion dependencies, and runs both test suites. Use the virtual-environment Python for future Python commands.
 
 ## Run the game
 
 ```bash
-npm test
-python3 -m unittest discover -s tests -v
 npm start
 ```
 
 Open the forwarded port **4173** in the Codespaces Ports panel.
+
+## Run tests again
+
+```bash
+npm test
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+Do not use the system `python3` to run the mesh converter tests: the required packages are installed in `.venv`.
 
 ## Controls
 
@@ -46,7 +53,3 @@ Open the forwarded port **4173** in the Codespaces Ports panel.
 ## Meshy props
 
 The generated alpine pine, old-world cottage and stone arch bridge task metadata is in `assets/generated/meshy-assets.json`. Meshy generation and resize tasks succeeded, but GLB exports were blocked by the connected account's current plan, so those binary exports are not yet included.
-
-## Source bundle
-
-The verified source archive is retained under `.bootstrap/voxel-frontier-source.zip`. The bootstrap script can be re-run if the extracted source tree is removed.

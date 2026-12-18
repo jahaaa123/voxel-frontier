@@ -31,33 +31,29 @@ fi
 
 cp -a "$SOURCE/." "$ROOT/"
 
-# Keep this repository's Codespaces-first instructions after copying the project README.
-cat > "$ROOT/README.md" <<'EOF'
-# Voxel Frontier
+# Use the Dev Container's Python 3.12 when available. Otherwise use its default
+# Python inside an isolated virtual environment so packages never touch system Python.
+PYTHON_BIN="python3"
+if command -v python3.12 >/dev/null 2>&1; then
+  PYTHON_BIN="python3.12"
+fi
 
-Open-world voxel wilderness prototype built around a 2 cm voxel grid.
+if [[ ! -x "$ROOT/.venv/bin/python" ]]; then
+  "$PYTHON_BIN" -m venv "$ROOT/.venv"
+fi
 
-## Run
+"$ROOT/.venv/bin/python" -m pip install --upgrade pip
+"$ROOT/.venv/bin/python" -m pip install -r "$ROOT/tools/requirements.txt"
 
-```bash
+echo
+echo "Running JavaScript tests..."
 npm test
-python3 -m unittest discover -s tests -v
-npm start
-```
 
-Open the forwarded port 4173 in the Codespaces Ports panel.
+echo
+echo "Running Python mesh-to-voxel tests..."
+"$ROOT/.venv/bin/python" -m unittest discover -s "$ROOT/tests" -p 'test_*.py' -v
 
-## Controls
-
-- WASD: move
-- Mouse: look
-- Space: jump
-- Left click: break blocks
-- Right click: place blocks
-- E: collect debris
-
-See the source modules under `src/`, the mesh-to-voxel converter under `tools/`, and tests under `tests/`.
-EOF
-
-echo "Voxel Frontier source restored into: $ROOT"
-echo "Next: npm test && python3 -m unittest discover -s tests -v && npm start"
+echo
+echo "Voxel Frontier source restored and dependencies installed."
+echo "Start the game with: npm start"
+echo "Open the forwarded port 4173 in Codespaces."
